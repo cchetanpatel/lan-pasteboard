@@ -1,0 +1,16 @@
+services:
+  pasteboard:
+    build:
+      context: ./src
+    container_name: lan-pasteboard
+    restart: unless-stopped
+    ports:
+      - "4080:8080"
+    environment:
+      DB_PATH: /data/pasteboard.db
+      LISTEN_ADDR: ":8080"
+      MAX_SUBMISSION_BYTES: "1048576"
+      INITIAL_PAGE_SIZE: "500"
+    volumes:
+      - ./data:/data
+    user: "${PUID:-1000}:${PGID:-1000}"
